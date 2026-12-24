@@ -2,7 +2,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const models = Object.keys(caseReturns);
-  const colors = {baseline:'#007c68',gpt:'#336bd6',deepseek:'#e08a18',kimi:'#885dc7',claude:'#d55263',glm:'#526475'};
+  const colors = {baseline:'#253857',gpt:'#376fc4',deepseek:'#ce872d',kimi:'#865db0',claude:'#c65364',glm:'#728699'};
   const names = {gpt:'GPT',deepseek:'DeepSeek',kimi:'Kimi',claude:'Claude',glm:'GLM'};
   const t = (en,zh) => document.documentElement.lang==='zh-CN' ? zh : en;
   const name = m => m==='baseline' ? t('Reference','基准') : names[m];
@@ -52,11 +52,11 @@
     const points = m=>caseReturns[m][mode].map((v,i)=>[x(i+first),y(v)].join(',')).join(' ');
     let svg = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
       <defs><linearGradient id="plot-fill" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#18b896" stop-opacity=".15"/>
-        <stop offset="1" stop-color="#18b896" stop-opacity=".015"/>
+        <stop offset="0" stop-color="#688bc1" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#688bc1" stop-opacity=".015"/>
       </linearGradient></defs>`;
     for (const value of ticks) {
-      svg+=`<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="${value?'#e0e9e8':'#91a6ac'}" stroke-dasharray="${value?'3 4':'none'}"/>
+      svg+=`<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="${value?'#e0e5ee':'#97a3b7'}" stroke-dasharray="${value?'3 4':'none'}"/>
         <text x="${left-8}" y="${y(value)+4}" text-anchor="end">${value}%</text>`;
     }
     for(let i=first;i<=12;i++) {
@@ -71,7 +71,7 @@
       if (!shown.has(m)) continue;
       svg+=`<polyline data-path="${m}" points="${points(m)}" stroke="${colors[m]}" stroke-width="${m==='baseline'?3:2.15}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`;
     }
-    svg+=`<line class="cross" y1="${top}" y2="${bottom}" stroke="#82999e" stroke-dasharray="3 3"/><g class="markers"></g></svg>`;
+    svg+=`<line class="cross" y1="${top}" y2="${bottom}" stroke="#8795ac" stroke-dasharray="3 3"/><g class="markers"></g></svg>`;
     host.innerHTML=svg;
     host.setAttribute('aria-label',first?t('Monthly net returns','单月净收益'):t('Cumulative net returns','累计净收益'));
     host.setAttribute('aria-valuemin',first);
@@ -150,7 +150,7 @@
     for(const m of models) {
       html+=`<span>${name(m)}</span>`;
       caseReturns[m].monthly.forEach((v,i)=>{
-        const color=v>=0?'8,133,108':'211,82,81';
+        const color=v>=0?'var(--gain)':'var(--loss)';
         const opacity=.06+.91*Math.min(1,Math.abs(v)/2);
         html+=`<button tabindex="-1" data-cell="${m}-${i+1}" aria-label="${name(m)} · ${month(i+1)} ${pct(v)}" style="background:rgba(${color},${opacity})"></button>`;
       });
