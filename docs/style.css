@@ -17,8 +17,9 @@
   --accent-line:#c4d1e8;
   --hover:#f2f5fc;
   --plot:#637fb5;
-  --gain:198,85,62;
-  --loss:61,100,163;
+  --return-up:198,85,62;
+  --return-down:84,139,94;
+  --return-flat:133,146,166;
   --mono:GeistMono,ui-monospace,monospace;
   --width:1200px;
   --bar:70px;

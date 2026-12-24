@@ -121,8 +121,9 @@
     const zero=percent(0);
     $('#case-bars').innerHTML=[...models].sort((a,b)=>get(b)-get(a)).map(m=>{
       const v=get(m), end=percent(v);
+      const fill=metric==='net' ? (v>0?'#c6553e':v<0?'#548b5e':'#8592a6') : colors[m];
       return `<div class="bar-row">${dot(m)}<span>${name(m)}</span>
-        <div class="track"><i style="left:${Math.min(zero,end)}%;width:${Math.abs(end-zero)}%;background:${colors[m]}"></i>
+        <div class="track"><i style="left:${Math.min(zero,end)}%;width:${Math.abs(end-zero)}%;background:${fill}"></i>
         <em style="left:${zero}%"></em></div><b>${metric==='net'?pct(v):number(v)}</b></div>`;
     }).join('');
     const notes={
@@ -150,7 +151,7 @@
     for(const m of models) {
       html+=`<span>${name(m)}</span>`;
       caseReturns[m].monthly.forEach((v,i)=>{
-        const color=v>=0?'var(--gain)':'var(--loss)';
+        const color=v>0?'var(--return-up)':v<0?'var(--return-down)':'var(--return-flat)';
         const opacity=.06+.91*Math.min(1,Math.abs(v)/2);
         html+=`<button tabindex="-1" data-cell="${m}-${i+1}" aria-label="${name(m)} · ${month(i+1)} ${pct(v)}" style="background:rgba(${color},${opacity})"></button>`;
       });

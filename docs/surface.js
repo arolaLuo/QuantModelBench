@@ -45,7 +45,7 @@
     for (let i=0;i<69;i++) {
       const x=169+i*11.3;
       const next=228 - 1.85*i + 32*sin(i*.28) + 15*sin(i*.75) + 40*random() - 20;
-      ctx.fillStyle = ctx.strokeStyle = next<last ? '#c29c6c59' : '#728dc455';
+      ctx.fillStyle = ctx.strokeStyle = next>last ? '#c75f6474' : '#548b5e74';
       ctx.lineWidth=1;
       const min=Math.min(next,last),max=Math.max(next,last);
       line(x,min-random()*24-5,x,max+random()*24+5);

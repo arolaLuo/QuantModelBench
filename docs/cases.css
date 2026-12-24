@@ -199,7 +199,7 @@
 .study-pair .case-note{margin-top:19px;min-height:4.8em;font-size:13px}
 .heat-label{height:41px;margin:17px 0;font:500 13px var(--mono)}
 .heat-scale{display:flex;align-items:center;gap:7px;font:11px var(--mono);color:var(--muted)}
-.heat-scale i{display:inline-block;background:linear-gradient(90deg,rgb(var(--loss)),#f6f7fa 50%,rgb(var(--gain)));width:72px;height:9px;border-radius:3px}
+.heat-scale i{display:inline-block;background:linear-gradient(90deg,rgb(var(--return-down)),#f6f7fa 50%,rgb(var(--return-up)));width:72px;height:9px;border-radius:3px}
 #return-grid{flex:1;display:grid;grid-template-columns:82px repeat(12,1fr);grid-template-rows:17px repeat(6,1fr);min-height:203px;gap:4px}
 #return-grid small{color:var(--dim);text-align:center;font:11px var(--mono)}
 #return-grid span{align-self:center;font-size:13px;font-weight:510}

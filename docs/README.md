@@ -40,3 +40,7 @@ The [trajectory diagram](index.html#trajectories) follows GPT attempt 1 and GLM 
 ## Assets
 
 [Geist and Geist Mono](https://github.com/vercel/geist-font) are self-hosted Latin variable fonts from Fontsource 5.3.1. See the [Geist](assets/geist-OFL.txt) and [Geist Mono](assets/geist-mono-OFL.txt) licenses. Service and model icons come from [Lobe Icons](https://github.com/lobehub/lobe-icons), package `@lobehub/icons-static-svg` 1.107.0, under the [MIT license](assets/lobe-icons-LICENSE.txt). Brand marks belong to their respective owners.
+
+## Financial color conventions
+
+In the monthly heatmap and annual net-return bars, positive returns use muted red and negative returns use muted green, following A-share conventions. The decorative hero includes matching up/down candlestick accents and continues to depict no market data. The system comparison paths retain distinct hues so each model stays identifiable. Site typography is unchanged.
