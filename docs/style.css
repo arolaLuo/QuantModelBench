@@ -1,5 +1,6 @@
-@font-face{font-family:Geist;src:url(assets/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:GeistMono;src:url(assets/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(assets/dm-sans-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/bricolage-grotesque-latin.woff2) format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/jetbrains-mono-latin.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
 :root {
   color-scheme:light;
   --bg:#f8f9fb;
@@ -20,7 +21,10 @@
   --return-up:198,85,62;
   --return-down:84,139,94;
   --return-flat:133,146,166;
-  --mono:GeistMono,ui-monospace,monospace;
+  --cjk:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC";
+  --sans:"DM Sans",var(--cjk),Arial,sans-serif;
+  --display:"Bricolage Grotesque",var(--sans);
+  --mono:"JetBrains Mono",ui-monospace,var(--cjk),monospace;
   --width:1200px;
   --bar:70px;
   scroll-padding-top:var(--bar);
@@ -28,7 +32,8 @@
 }
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p,dl,dd,ol,pre{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.brand,h1,h2,h3,.question,.stats dd{font-family:var(--display)}
 body:has(dialog[open]){overflow:hidden}
 button,a {cursor:pointer;color:inherit;text-decoration:none;transition:color .18s,background .18s,border-color .18s}
 button{font:inherit;line-height:inherit;border:none;background:none;padding:0}
@@ -44,8 +49,8 @@ svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;strok
 .topbar{position:sticky;top:0;z-index:5;background:rgba(248,249,251,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .nav-inner,.nav-tools,.brand,nav,nav a,.nav-tools button,.nav-tools a{display:flex;align-items:center}
 .nav-inner{height:calc(var(--bar) - 1px)}
-.brand{gap:10px;font-size:19px;letter-spacing:-.75px;font-weight:650;line-height:1.2}
-nav{margin-left:auto;height:100%;gap:34px;font-weight:500}
+.brand{gap:10px;font-size:19px;letter-spacing:-.03em;font-weight:800;line-height:1.2}
+nav{margin-left:auto;height:100%;gap:34px;font-weight:600}
 nav a{color:var(--muted);height:100%;position:relative;font-size:14px}
 nav a[aria-current],nav a:hover,.nav-tools button:hover,footer a:hover{color:var(--accent)}
 nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
@@ -66,10 +71,10 @@ button#mobile-menu{display:none}
 .release a:hover{text-decoration:underline}
 .release span{display:flex;align-items:center;gap:14px}
 .release span::before{content:"";height:12px;border-left:1px solid var(--border)}
-h1{font-size:clamp(55px,5.65vw,80px);font-weight:600;line-height:1.08;letter-spacing:-.055em;margin:19px 0 15px -.05em}
+h1{font-size:clamp(55px,5.2vw,74px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:19px 0 15px -.05em}
 h1 span{color:var(--accent)}
-.question{font-size:clamp(23px,1.97vw,28px);letter-spacing:-.027em;line-height:1.32;color:#2b3549;max-width:21em;text-wrap:balance}
-:lang(zh) .question{font-size:clamp(20px,1.8vw,25px);line-height:1.48;max-width:20em;letter-spacing:.015em}
+.question{font-size:clamp(23px,1.97vw,28px);font-weight:650;letter-spacing:-.025em;line-height:1.28;color:#2b3549;max-width:21em;text-wrap:balance}
+:lang(zh) .question{font-size:clamp(20px,1.8vw,25px);line-height:1.48;max-width:20em;letter-spacing:.015em;word-break:keep-all;overflow-wrap:anywhere}
 .authors{display:flex;flex-wrap:wrap;margin-top:18px;gap:0 13px;color:var(--dim);font-size:15px}
 .authors span{display:flex;align-items:center;gap:13px}
 .authors span+span::before{content:"";width:3px;height:3px;border-radius:100%;background:#a2aabb}
@@ -86,12 +91,12 @@ h1 span{color:var(--accent)}
 .stats dt{display:contents}
 .stats svg{color:var(--accent);width:25px;height:25px;stroke-width:1.55}
 .stats dt span{font-size:14px;order:2;color:var(--muted)}
-.stats dd{font-size:29px;font-weight:570;line-height:1.25;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats dd{font-size:27px;font-weight:800;line-height:1.25;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
 .block{padding-block:60px}
 .block+.block{border-top:1px solid var(--line)}
-h2{font-size:32px;font-weight:580;letter-spacing:-.045em;line-height:1.24}
-h3{font-size:21px;line-height:1.35;font-weight:575;letter-spacing:-.025em}
+h2{font-size:32px;font-weight:750;letter-spacing:-.03em;line-height:1.24}
+h3{font-size:21px;line-height:1.35;font-weight:700;letter-spacing:-.015em}
 h4{font-size:17px;font-weight:570;letter-spacing:-.015em}
 :lang(zh) :is(h2,h3,h4){letter-spacing:0}
 .inline{display:inline-flex;font-weight:500;gap:4px;color:var(--accent);white-space:nowrap;font-size:14px}
@@ -138,7 +143,7 @@ th:nth-child(2),.harness,th.score,td.score,th.practice,td.practice,th.correctnes
 .model{display:flex;align-items:center;gap:12px}
 .model img{object-fit:contain;width:25px;height:25px}
 .model small{display:none;color:var(--muted);font-size:12px}
-td.harness{font:400 13.5px Geist,sans-serif;color:var(--muted)}
+td.harness{font:400 13.5px var(--sans);color:var(--muted)}
 .rank{font-weight:500;color:var(--dim)}
 .rank span{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border-radius:6px}
 .rank span.first{background:var(--accent-pale);color:var(--accent)}
@@ -331,7 +336,7 @@ dialog a{margin-top:17px}
 @media(max-width:560px){
   .intro{padding:34px 0 194px}
   .release{font-size:11px}
-  h1{margin:16px 0 12px;font-size:10.65vw}
+  h1{margin:16px 0 12px;font-size:10.2vw}
   .question{font-size:clamp(18px,5.2vw,23px);max-width:18em;line-height:1.35}
   :lang(zh) .question{font-size:4.7vw;max-width:18em}
   .authors{margin-top:15px;font-size:clamp(11.5px,3.34vw,15px);gap:0 2.1vw}
@@ -383,7 +388,7 @@ dialog a{margin-top:17px}
 @media(max-width:827px){
   thead th[aria-sort=none],tbody td:not(.rank,.harness,.sorted,.current-reference){display:none}
   thead th[aria-sort]:not([aria-sort=none]){padding:0 7px 0 4px;text-align:right}
-  .mobile-sort{display:inline-block;max-width:calc(100% - 30px);color:var(--accent);padding:6px 3px 6px 0;font:550 12.5px Geist,sans-serif;background:var(--head);border:0;cursor:pointer}
+  .mobile-sort{display:inline-block;max-width:calc(100% - 30px);color:var(--accent);padding:6px 3px 6px 0;font:550 12.5px var(--sans);background:var(--head);border:0;cursor:pointer}
   thead button{display:inline-grid;place-items:center;width:29px;text-align:center;height:36px;padding:0}
   .column-name{display:none}
   .sort{position:static;width:100%;font-size:17px}

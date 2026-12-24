@@ -165,7 +165,7 @@
 .chart-layout{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:32px;margin:15px 0 22px}
 .case-plot{height:326px;cursor:crosshair;touch-action:pan-y;min-width:0}
 .case-plot svg{display:block;width:100%;height:100%;stroke:none;fill:none}
-.case-plot text{fill:var(--dim);font:12px Geist,sans-serif}
+.case-plot text{fill:var(--dim);font:12px var(--sans)}
 .case-plot text.current{fill:var(--accent);font-weight:650}
 .series-panel{border-left:1px solid var(--line);padding:9px 0 0 22px}
 .series-panel strong{font-size:15px;font-weight:580;font-variant-numeric:tabular-nums}
@@ -390,7 +390,7 @@
 @media(max-width:560px){
   .stage{grid-template-columns:1fr;gap:17px}
   .lane{gap:12px}
-  .lane .lane-name{font:550 13px Geist,sans-serif;color:var(--node-ink)}
+  .lane .lane-name{font:550 13px var(--sans);color:var(--node-ink)}
   .trace-node{gap:9px}
   .trace-node.error{margin-inline:0}
   .trace-node.error:before{left:19px;bottom:-8px}
