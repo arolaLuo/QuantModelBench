@@ -19,12 +19,14 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.22068">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="cases.css">
+  <link rel="stylesheet" href="cases.css?v=3">
   <script defer src="surface.js"></script>
   <script defer src="results.js"></script>
   <script defer src="case-study-data.js"></script>
-  <script defer src="explorer.js"></script>
+  <script defer src="explorer.js?v=3"></script>
   <script defer src="case-study.js"></script>
+  <script defer src="case-process-data.js"></script>
+  <script defer src="research.js"></script>
   <script defer src="site.js?v=2"></script>
 </head>
 <body>
@@ -134,7 +136,7 @@
       </div>
       <div class="case-explorer" id="case-explorer" role="region" aria-labelledby="explorer-title" hidden>
         <div class="chart-title">
-          <h3 id="explorer-title" tabindex="-1"></h3>
+          <div class="explore-title"><svg aria-hidden="true"><use href="#layers"/></svg><h3 id="explorer-title" tabindex="-1"></h3></div>
           <button id="close-explorer"><span data-zh="收起">Collapse</span><svg><use href="#close"/></svg></button>
         </div>
         <div id="explorer-panel"></div>
@@ -204,35 +206,48 @@
           <p class="case-note" data-zh="基准在 6 个月的单月净收益超过所有系统均值，累计净收益则在每个月末都领先。">The reference beat every system’s mean monthly return in 6 of 12 months. Its cumulative return led at all 12 month-ends.</p>
         </div>
       </div>
-      <div class="study-box case-research">
+      <div class="study-box" id="process-scores">
+        <div class="chart-title">
+          <h3 data-zh="研究过程评分">Research process scores</h3>
+          <div class="switches" id="process-scope" role="group" aria-label="Attempts">
+            <button data-scope="all" aria-pressed="true" data-zh="全部 25 次">All 25 attempts</button>
+            <button data-scope="featured" aria-pressed="false" data-zh="图中两次提交">Featured pair</button>
+          </div>
+        </div>
+        <p class="case-note" id="score-explanation"></p>
+        <div id="process-grid"></div>
+        <div class="item-reader">
+          <div class="item-select">
+            <button id="prev-item"><svg><use href="#down"/></svg></button>
+            <label><select id="process-item"></select><svg><use href="#down"/></svg></label>
+            <button id="next-item"><svg><use href="#down"/></svg></button>
+          </div>
+          <div class="item-detail" aria-live="polite" aria-atomic="true">
+            <strong id="criterion"></strong><div id="criterion-values"></div>
+          </div>
+        </div>
+        <div class="process-footer">
+          <span data-zh="每格代表一项标准，颜色越深得分越高。选择任意一格查看该项评分。">Darker cells mean higher scores. Select a cell to compare that check across systems.</span>
+          <div>
+            <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/blob/main/results/llm_as_judge/rubric.json" target="_blank" rel="noopener"><span data-zh="评分细则">Rubric</span><svg><use href="#external"/></svg></a>
+            <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/blob/main/results/llm_as_judge/per_trial.csv" target="_blank" rel="noopener"><span data-zh="逐次评分">Trial scores</span><svg><use href="#external"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="study-box case-research" id="trajectories">
         <div class="chart-title">
           <h3 data-zh="GPT 和 GLM 如何构建模型">How GPT and GLM built their models</h3>
           <a class="inline" target="_blank" rel="noopener" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/tree/main/data/factor_timing/factor-timing-225275f7d81e14e7-numeric"><span data-zh="查看案例轨迹">Case trajectories</span><svg><use href="#external"/></svg></a>
         </div>
-        <p class="case-note" data-zh="以下对比取两个系统各自财务分数最高的已完成试验。上图取各系统全部已完成试验的均值。">These steps follow each system’s highest-scoring completed attempt. The charts above average all completed attempts for each system.</p>
-        <div id="study-traces">
-          <article>
-            <h4><img alt="" src="assets/openai.svg" width="22" height="22">GPT</h4>
-            <ol>
-              <li><strong data-zh="检验动量信号">Test momentum</strong><span data-zh="动量在验证期减弱。GPT 从滚动均值还原更早的收益，检验各组合的共同变动。">Momentum weakened in validation. GPT recovered earlier returns from rolling averages to test common movements across portfolios.</span></li>
-              <li><strong data-zh="比较模型">Compare models</strong><span data-zh="比较岭回归、极端随机树和 CatBoost，用滚动验证检验 9 组权重。">It compared ridge regression, Extra Trees and CatBoost, then tested nine weight settings with rolling validation.</span></li>
-              <li><strong data-zh="逐月更新权重">Refit monthly</strong><span data-zh="最终程序逐月重估，将岭回归预测与历史质量信号结合。">The submitted program refit each month and blended ridge forecasts with historical quality signals.</span></li>
-            </ol>
-          </article>
-          <article>
-            <h4><img alt="" src="assets/zai.svg" width="21" height="21">GLM</h4>
-            <ol>
-              <li><strong data-zh="检验反转信号">Test reversal</strong><span data-zh="GLM 比较 12 个月反转和 36 个月动量，选错月份导致留出集为空。">GLM compared 12-month reversal with 36-month momentum. A month-index error left the holdout empty.</span></li>
-              <li><strong data-zh="修正索引">Correct the indices</strong><span data-zh="修正时间索引并重跑后，输出检查又发现分数与行索引没有对齐。">After correcting the date and rerunning the comparison, GLM found that its scores did not align with the output rows.</span></li>
-              <li><strong data-zh="固定等权组合">Fix the weights</strong><span data-zh="修正输出对齐后，最终程序每月使用同一套规则，等权组合两组排序信号。">After realigning the scores, the submitted rule used a fixed 50:50 blend of two ranked signals every month.</span></li>
-            </ol>
-          </article>
-        </div>
+        <p class="case-note" data-zh="选取各自财务分数最高的已完成试验，分别为 GPT 第 1 次和 GLM 第 2 次。红色标出开发中出现的错误，两份最终提交均通过检查。">Each path follows the system’s best completed attempt by financial score (GPT #1 and GLM #2). Red marks errors during development. Both final submissions passed the checks.</p>
+        <div id="study-traces"></div>
+        <p class="trace-foot" data-zh="图中 IC 和夏普比率来自公开数据上的开发诊断。上方收益图展示样本外结果。">The IC and Sharpe values in these steps come from development checks on public data. The return charts above show out-of-sample results.</p>
       </div>
       <details class="study-method">
         <summary><svg><use href="#info"/></svg><span data-zh="案例选择与计算口径">Case selection and aggregation</span><svg><use href="#down"/></svg></summary>
-        <p data-zh="这是事后选出的示例，用于展示基准持续领先的情况。因子择时总榜涵盖 126 个案例。每个系统尝试 5 次，共 25 次，其中 23 次完成。GPT 和 Kimi 各完成 4 次，其余系统各完成 5 次。未完成的两次不计入均值。">This example was selected retrospectively to illustrate a sustained lead by the reference. The leaderboard covers 126 factor timing cases. Of 25 agent attempts, 23 completed. GPT and Kimi each completed four of five. The other systems completed all five. The averages exclude incomplete attempts.</p>
+        <p data-zh="这是事后选出的示例，用于展示基准持续领先的情况。因子择时总榜涵盖 126 个案例。每个系统尝试 5 次，共 25 次，其中 23 次完成。GPT 和 Kimi 各完成 4 次，其余系统各完成 5 次。未完成的两次不计入财务指标均值。">This example was selected retrospectively to illustrate a sustained lead by the reference. The leaderboard covers 126 factor timing cases. Of 25 agent attempts, 23 completed. GPT and Kimi each completed four of five. The other systems completed all five. Financial averages exclude incomplete attempts.</p>
         <p data-zh="每次试验按换手率扣除 10 个基点的成本，逐月复利后再对累计净收益取平均。月度热力图直接对每月净收益取平均。因子数据来自 Jensen、Kelly 和 Pedersen 的 JKP Global Factor Data（CC BY-NC 4.0）。">Each attempt incurs 10 basis points per unit of turnover. The cumulative chart averages the paths after compounding each attempt separately. The heatmap averages monthly net returns directly. Factor histories derive from JKP Global Factor Data by Jensen, Kelly and Pedersen (CC BY-NC 4.0).</p>
+        <p data-zh="过程得分来自公开的逐次评审表。每项取两轮二元判断的均值，正确性 C 共 7 项，研究实践 Q 共 29 项，分别换算到百分制。25 次试验均有完整评审，其中 13 次带有人工复核标记，图中保留了这些评分。">The process charts use published trial assessments. Each check averages two binary judge decisions. Correctness (C) and research practice (Q) average 7 and 29 checks respectively, scaled to 100. All 25 attempts have complete assessments, including 13 flagged for human review.</p>
         <a class="inline" href="https://jkpfactors.com/data" target="_blank" rel="noopener">JKP Global Factor Data<svg><use href="#external"/></svg></a>
         <a class="inline" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0<svg><use href="#external"/></svg></a>
       </details>
