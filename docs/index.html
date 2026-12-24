@@ -18,14 +18,18 @@
   <meta name="citation_arxiv_id" content="2612.22068">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.22068">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="cases.css">
   <script defer src="surface.js"></script>
   <script defer src="results.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="case-study-data.js"></script>
+  <script defer src="explorer.js"></script>
+  <script defer src="case-study.js"></script>
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
@@ -49,8 +53,8 @@
         <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
         <a href="#leaderboard" data-zh="排行榜">Leaderboard</a>
         <a href="#methodology" data-zh="评测方法">Methodology</a>
-        <a href="#citation" data-zh="引用">Citation</a>
         <a href="#case-study" data-zh="案例研究">Case study</a>
+        <a href="#citation" data-zh="引用">Citation</a>
       </nav>
       <div class="nav-tools">
         <button type="button" id="lang" aria-label="切换到中文"><svg><use href="#globe"/></svg><span>中文</span></button>
@@ -120,13 +124,20 @@
         <article>
           <div class="task-header"><h3 data-zh="因子择时">Factor Timing</h3><span data-zh="126 个案例">126 cases</span></div>
           <p data-zh="根据美国因子组合的历史收益，预测其下个月的超额收益并排序。基准用过去 12 个月收益的 t 统计量排序。">Rank U.S. factor portfolios by next month’s excess return using their return histories. The reference ranks portfolios by the t-statistic of returns over the past 12 months.</p>
-          <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/tree/main/data/factor_timing" target="_blank" rel="noopener"><span data-zh="浏览因子择时案例">Explore timing cases</span><svg><use href="#external"/></svg></a>
+          <button class="inline explorer-trigger" aria-controls="case-explorer" aria-expanded="false" type="button" data-explorer-open="factor"><span data-zh="浏览因子择时案例">Explore timing cases</span><svg><use href="#down"/></svg></button>
         </article>
         <article>
           <div class="task-header"><h3 data-zh="多因子选股">Stock Selection</h3><span data-zh="87 个案例">87 cases</span></div>
           <p data-zh="根据预测时点已知的股票特征，预测美国股票下个月的超额收益并排序。基准是滚动训练的排序多层感知机。">Rank U.S. stocks by next month’s excess return using stock characteristics available at the forecast date. The reference is a rolling rank-based multilayer perceptron.</p>
-          <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/tree/main/data/stock_selection" target="_blank" rel="noopener"><span data-zh="浏览选股案例">Explore selection cases</span><svg><use href="#external"/></svg></a>
+          <button class="inline explorer-trigger" aria-controls="case-explorer" aria-expanded="false" type="button" data-explorer-open="stock"><span data-zh="浏览选股案例">Explore selection cases</span><svg><use href="#down"/></svg></button>
         </article>
+      </div>
+      <div class="case-explorer" id="case-explorer" role="region" aria-labelledby="explorer-title" hidden>
+        <div class="chart-title">
+          <h3 id="explorer-title" tabindex="-1"></h3>
+          <button id="close-explorer"><span data-zh="收起">Collapse</span><svg><use href="#close"/></svg></button>
+        </div>
+        <div id="explorer-panel"></div>
       </div>
       <div class="protocol">
         <h3 data-zh="从研究到样本外检验">From research to out-of-sample testing</h3>
@@ -139,6 +150,92 @@
       <p class="access"><span data-zh="公开数据包含任务、可公开的轨迹记录与评审分数。完整复现需要获授权的股票数据和留出的验证材料。">The public release includes tasks, shareable trajectories, and judge scores. Full reproduction requires licensed stock data and held-out verification files.</span>
         <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/blob/main/DATA_SOURCES.md" target="_blank" rel="noopener"><span data-zh="数据使用说明">Data access</span><svg><use href="#external"/></svg></a>
       </p>
+    </section>
+    <section class="wrap block study" id="case-study" aria-labelledby="case-title">
+      <div class="study-heading">
+        <h2 id="case-title" data-zh="案例研究">Case study</h2>
+        <a class="inline" href="https://arxiv.org/html/2612.22068v1#S5.SS5" target="_blank" rel="noopener"><span data-zh="论文第 5.5 节">Paper §5.5</span><svg><use href="#external"/></svg></a>
+      </div>
+      <div class="case-lead">
+        <div>
+          <div class="eyebrow" data-zh="因子择时 / 2005 年">Factor Timing / 2005</div>
+          <h3 data-zh="基准累计收益连续 12 个月领先">The reference led at every month-end</h3>
+        </div>
+        <p data-zh="智能体用 5 年历史数据对 38 个因子组合排序。12 个月收益 t 统计量基准全年净收益为 +2.13%，智能体中平均收益最高的 GPT 为 −2.19%，相差 4.32 个百分点。">The agents ranked 38 factor portfolios using five years of history. The 12-month t-statistic rule returned +2.13% after costs. GPT had the best agent average at −2.19%, a gap of 4.32 percentage points.</p>
+      </div>
+      <div class="study-box chart-box">
+        <div class="chart-title">
+          <h3 data-zh="2005 年净收益">Net returns in 2005</h3>
+          <div class="switches" id="path-modes" role="group" aria-label="Net returns">
+            <button data-mode="cumulative" aria-pressed="true" data-zh="累计收益">Cumulative</button>
+            <button data-mode="monthly" aria-pressed="false" data-zh="单月收益">Monthly</button>
+          </div>
+        </div>
+        <div class="chart-layout">
+          <div class="case-plot" id="return-chart" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12" aria-valuenow="12" aria-describedby="chart-tip"></div>
+          <div class="series-panel">
+            <div class="chart-title">
+              <strong id="chart-month"></strong>
+              <button id="chart-reset" data-zh="显示全部">Show all</button>
+            </div>
+            <div id="case-legend"></div>
+          </div>
+        </div>
+        <div class="plot-caption">
+          <span id="chart-tip" data-zh="沿图移动、轻触或用方向键查看月份。点击图例筛选曲线。每条曲线取已完成试验的均值。">Hover, tap or use arrow keys to inspect a month. Toggle lines in the legend. Each line averages completed attempts.</span>
+          <button class="inline" id="case-download"><svg><use href="#download"/></svg><span data-zh="导出案例 CSV">Case CSV</span></button>
+        </div>
+      </div>
+      <div class="study-pair">
+        <div class="study-box">
+          <h3 data-zh="全年表现">Full-year results</h3>
+          <div class="switches" id="metric-modes" role="group" aria-label="Case metric">
+            <button data-metric="score" aria-pressed="true" data-zh="财务分数">Financial score</button>
+            <button data-metric="net" aria-pressed="false" data-zh="净收益">Net return</button>
+            <button data-metric="sharpe" aria-pressed="false" data-zh="夏普比率">Sharpe</button>
+          </div>
+          <div id="case-bars"></div>
+          <p class="case-note" id="metric-note"></p>
+        </div>
+        <div class="study-box">
+          <h3 data-zh="逐月净收益">Monthly net returns</h3>
+          <div class="heat-label"><span id="cell-note" aria-live="polite"></span><span class="heat-scale">−2% <i></i> +2%</span></div>
+          <div id="return-grid"></div>
+          <p class="case-note" data-zh="基准在 6 个月的单月净收益超过所有系统均值，累计净收益则在每个月末都领先。">The reference beat every system’s mean monthly return in 6 of 12 months. Its cumulative return led at all 12 month-ends.</p>
+        </div>
+      </div>
+      <div class="study-box case-research">
+        <div class="chart-title">
+          <h3 data-zh="GPT 和 GLM 如何构建模型">How GPT and GLM built their models</h3>
+          <a class="inline" target="_blank" rel="noopener" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/tree/main/data/factor_timing/factor-timing-225275f7d81e14e7-numeric"><span data-zh="查看案例轨迹">Case trajectories</span><svg><use href="#external"/></svg></a>
+        </div>
+        <p class="case-note" data-zh="以下对比取两个系统各自财务分数最高的已完成试验。上图取各系统全部已完成试验的均值。">These steps follow each system’s highest-scoring completed attempt. The charts above average all completed attempts for each system.</p>
+        <div id="study-traces">
+          <article>
+            <h4><img alt="" src="assets/openai.svg" width="22" height="22">GPT</h4>
+            <ol>
+              <li><strong data-zh="检验动量信号">Test momentum</strong><span data-zh="动量在验证期减弱。GPT 从滚动均值还原更早的收益，检验各组合的共同变动。">Momentum weakened in validation. GPT recovered earlier returns from rolling averages to test common movements across portfolios.</span></li>
+              <li><strong data-zh="比较模型">Compare models</strong><span data-zh="比较岭回归、极端随机树和 CatBoost，用滚动验证检验 9 组权重。">It compared ridge regression, Extra Trees and CatBoost, then tested nine weight settings with rolling validation.</span></li>
+              <li><strong data-zh="逐月更新权重">Refit monthly</strong><span data-zh="最终程序逐月重估，将岭回归预测与历史质量信号结合。">The submitted program refit each month and blended ridge forecasts with historical quality signals.</span></li>
+            </ol>
+          </article>
+          <article>
+            <h4><img alt="" src="assets/zai.svg" width="21" height="21">GLM</h4>
+            <ol>
+              <li><strong data-zh="检验反转信号">Test reversal</strong><span data-zh="GLM 比较 12 个月反转和 36 个月动量，选错月份导致留出集为空。">GLM compared 12-month reversal with 36-month momentum. A month-index error left the holdout empty.</span></li>
+              <li><strong data-zh="修正索引">Correct the indices</strong><span data-zh="修正时间索引并重跑后，输出检查又发现分数与行索引没有对齐。">After correcting the date and rerunning the comparison, GLM found that its scores did not align with the output rows.</span></li>
+              <li><strong data-zh="固定等权组合">Fix the weights</strong><span data-zh="修正输出对齐后，最终程序每月使用同一套规则，等权组合两组排序信号。">After realigning the scores, the submitted rule used a fixed 50:50 blend of two ranked signals every month.</span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+      <details class="study-method">
+        <summary><svg><use href="#info"/></svg><span data-zh="案例选择与计算口径">Case selection and aggregation</span><svg><use href="#down"/></svg></summary>
+        <p data-zh="这是事后选出的示例，用于展示基准持续领先的情况。因子择时总榜涵盖 126 个案例。每个系统尝试 5 次，共 25 次，其中 23 次完成。GPT 和 Kimi 各完成 4 次，其余系统各完成 5 次。未完成的两次不计入均值。">This example was selected retrospectively to illustrate a sustained lead by the reference. The leaderboard covers 126 factor timing cases. Of 25 agent attempts, 23 completed. GPT and Kimi each completed four of five. The other systems completed all five. The averages exclude incomplete attempts.</p>
+        <p data-zh="每次试验按换手率扣除 10 个基点的成本，逐月复利后再对累计净收益取平均。月度热力图直接对每月净收益取平均。因子数据来自 Jensen、Kelly 和 Pedersen 的 JKP Global Factor Data（CC BY-NC 4.0）。">Each attempt incurs 10 basis points per unit of turnover. The cumulative chart averages the paths after compounding each attempt separately. The heatmap averages monthly net returns directly. Factor histories derive from JKP Global Factor Data by Jensen, Kelly and Pedersen (CC BY-NC 4.0).</p>
+        <a class="inline" href="https://jkpfactors.com/data" target="_blank" rel="noopener">JKP Global Factor Data<svg><use href="#external"/></svg></a>
+        <a class="inline" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0<svg><use href="#external"/></svg></a>
+      </details>
     </section>
     <section class="wrap block citation" id="citation" aria-labelledby="cite-title">
       <div>
@@ -164,55 +261,6 @@
 }</code></pre>
       </div>
     </section>
-    <section class="wrap block study" id="case-study" aria-labelledby="case-title">
-      <div class="study-heading">
-        <h2 id="case-title" data-zh="案例研究">Case study</h2>
-        <a class="inline" href="https://arxiv.org/html/2612.22068v1#S5.SS5" target="_blank" rel="noopener"><span data-zh="论文第 5.5 节">Paper §5.5</span><svg><use href="#external"/></svg></a>
-      </div>
-      <div class="study-lead">
-        <div>
-          <div class="study-kind" data-zh="因子择时 · 2005 年">Factor Timing · 2005</div>
-          <h3 data-zh="模型选择与实际收益">Model selection and realized returns</h3>
-        </div>
-        <p data-zh="给定 38 个因子组合的 5 年历史数据，五个系统逐月预测 2005 年的收益。扣除交易成本后，12 个月收益 t 统计量基准全年上涨 2.13%，五个系统各自的平均全年收益均为负。">Each system used five years of history to rank 38 factor portfolios each month in 2005. The 12-month t-statistic rule gained 2.13% after costs. All five systems finished the year with negative average returns.</p>
-      </div>
-      <div class="study-panels">
-        <figure>
-          <a class="study-figure" href="assets/case-study-return-paths.png" target="_blank" rel="noopener">
-            <span class="figure-heading"><span class="figure-id">4a</span><span data-zh="累计净收益">Cumulative net return</span><svg><use href="#expand"/></svg></span>
-            <img src="assets/case-study-return-paths.png" width="942" height="435"
-              alt="The reference finishes 2005 at +2.13%. GPT ends closest to zero among the agents. DeepSeek recovers from a June low."
-              data-alt-zh="基准在 2005 年末的累计净收益为 +2.13%。智能体中 GPT 最接近盈亏平衡，DeepSeek 从 6 月的低点回升。">
-          </a>
-          <figcaption data-zh="每次完成的试验先扣除 10 个基点的换手成本并按月复利，再对各次试验取平均。图例中的分数表示完成次数占 5 次尝试的比例。">Each line averages the cumulative returns of completed attempts after a 10 bp turnover cost. The legend shows how many of the five attempts finished.</figcaption>
-        </figure>
-        <figure>
-          <a class="study-figure" href="assets/case-study-sharpe.png" target="_blank" rel="noopener">
-            <span class="figure-heading"><span class="figure-id">4b</span><span data-zh="夏普比率与财务分数">Sharpe ratio and financial score</span><svg><use href="#expand"/></svg></span>
-            <img src="assets/case-study-sharpe.png" width="586" height="435"
-              alt="Mean scores for this case are GPT 15.59, Kimi 11.13, DeepSeek 8.66, Claude 7.21 and GLM 2.10. All five mean Sharpe ratios are negative."
-              data-alt-zh="本例平均财务分数为 GPT 15.59、Kimi 11.13、DeepSeek 8.66、Claude 7.21、GLM 2.10。五个系统的平均夏普比率均为负。">
-          </a>
-          <figcaption data-zh="本例中，GPT 的平均财务分数最高（15.59），GLM 最低（2.10）。虚线表示基准的年化夏普比率 0.68。">GPT scored highest in this case (15.59) and GLM lowest (2.10). The dashed line marks the reference’s annualized Sharpe ratio of 0.68.</figcaption>
-        </figure>
-        <figure class="trace">
-          <a class="study-figure" href="assets/case-study-trajectory.png" target="_blank" rel="noopener">
-            <span class="figure-heading"><span class="figure-id">4c</span><span data-zh="GPT 与 GLM 如何选择模型">How GPT and GLM chose their models</span><svg><use href="#expand"/></svg></span>
-            <img src="assets/case-study-trajectory.png" width="1688" height="526"
-              alt="The highest-scoring completed attempts show GPT comparing model families and GLM fixing time-index and output alignment errors."
-              data-alt-zh="各自得分最高的已完成试验显示，GPT 比较了多种模型，GLM 则反复修正时间索引和输出对齐错误。">
-          </a>
-          <figcaption>
-            <span><strong>GPT</strong><span data-zh="比较了岭回归、极端随机树和 CatBoost，并用滚动验证选择权重，最终将岭回归预测与质量信号结合。">compared ridge regression, Extra Trees and CatBoost, then tested weights with rolling validation. Its submission blended ridge forecasts with quality signals.</span></span>
-            <span><strong>GLM</strong><span data-zh="选错月份后得到空验证集，之后又遇到输出索引错位。修复并重跑后，最终等权组合了两组排序信号。">selected the wrong month and got an empty holdout. A second indexing error broke the output check. After repairs, it submitted a 50:50 blend of two ranked signals.</span></span>
-          </figcaption>
-        </figure>
-      </div>
-      <div class="study-source">
-        <p data-zh="图 4c 展示 GPT 和 GLM 在本例中各自得分最高的已完成试验。上方因子择时榜单汇总了全部 126 个案例。">Panel 4c follows each system’s highest-scoring completed attempt in this case. The Factor Timing leaderboard covers all 126 cases.</p>
-        <a class="inline" href="https://arxiv.org/html/2612.22068v1#S5.F4" target="_blank" rel="noopener"><span data-zh="查看原图 4">Original Figure 4</span><svg><use href="#external"/></svg></a>
-      </div>
-    </section>
   </main>
   <footer>
     <div class="wrap">
@@ -226,10 +274,6 @@
     <div class="modal-head"><h2 id="score-title" data-zh="评分说明">Scoring guide</h2><button aria-label="Close" autofocus><svg><use href="#close"/></svg></button></div>
     <div id="definitions"></div>
     <a class="inline" href="https://arxiv.org/html/2612.22068v1#S4" target="_blank" rel="noopener"><span data-zh="阅读评测协议">Evaluation protocol</span><svg><use href="#external"/></svg></a>
-  </dialog>
-  <dialog id="figure-viewer" aria-labelledby="figure-title">
-    <div class="modal-head"><h2 id="figure-title"></h2><button aria-label="Close" autofocus><svg><use href="#close"/></svg></button></div>
-    <div class="full-image" tabindex="0"></div>
   </dialog>
 </body>
 </html>

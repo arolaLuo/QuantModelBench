@@ -167,7 +167,7 @@ noscript a{text-decoration:underline}
 .task-header{display:flex;align-items:center;gap:15px}
 .task-header span{font:12px var(--mono);color:var(--green);padding-left:15px;border-left:1px solid #334648}
 .tasks p{font-size:15px;margin:13px 0 22px}
-.tasks a{margin-top:auto}
+.tasks .explorer-trigger{margin-top:auto}
 .protocol ol{list-style:none;display:grid;padding:0;grid-template-columns:repeat(3,1fr);border-top:1px solid #335851;margin:31px 0;counter-reset:step}
 .protocol li{position:relative;padding:23px 37px 0 0}
 .protocol li:before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #54e8bb14}
@@ -515,68 +515,3 @@ dialog::backdrop{background:#45625b30;backdrop-filter:blur(5px)}
 .art{opacity:.82}
 .white,.model .white,.model img[src*=kimi]{filter:none}
 .nav-tools a img{filter:none}
-
-/* Published case study, arXiv:2612.22068v1, Figure 4 */
-.study-heading,.study-source,.figure-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.study-lead{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%;margin:27px 0 30px}
-.study-kind{font:500 13px var(--mono);color:#08715f;margin-bottom:8px}
-.study-lead h3{font-size:clamp(22px,2.25vw,30px);max-width:19ch;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
-.study-lead p{color:#304a57;line-height:1.65;font-size:17px}
-.study-panels{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
-.study figure{margin:0;min-width:0;border-radius:12px;border:1px solid #cfdfdb;background:#fff;display:flex;flex-direction:column;overflow:hidden}
-.study-figure{display:block;cursor:zoom-in;padding:21px 23px 0}
-.figure-heading{justify-content:flex-start;font-size:17px;line-height:1.36;font-weight:580;gap:10px;letter-spacing:-.015em}
-.figure-id{font:500 13px/1.7 var(--mono);color:#086956;padding:1px 7px;background:#e3f5ee;border-radius:5px}
-.figure-heading svg{margin-left:auto;color:#537079}
-.study-figure:hover .figure-heading,.study-figure:hover svg{color:#087764}
-.study-figure:focus-visible{outline-offset:-3px}
-.study-figure img{display:block;margin:21px auto 17px;width:100%;height:auto;max-width:100%;background:white}
-.study figcaption{flex-grow:1;border-top:1px solid #e3ece9;color:#465e68;font-size:14px;line-height:1.63;padding:17px 23px;background:#fbfdfc}
-.trace{grid-column:1/-1}
-.trace figcaption{display:grid;grid-template-columns:1fr 1fr;gap:4%}
-.trace strong{margin-right:8px;font-weight:640;color:#10232d}
-.study-source{color:#516872;margin-top:18px;font-size:14px}
-.study-source p{max-width:94ch}
-#figure-viewer{padding:0;border:0;max-width:none;max-height:none;width:fit-content;overflow:hidden}
-#figure-viewer .modal-head{padding:12px 18px;gap:16px}
-#figure-viewer h2{font-size:17px;letter-spacing:-.01em}
-#figure-viewer button{flex:none}
-#figure-viewer img{display:block;max-width:calc(94vw - 36px);max-height:calc(90dvh - 96px);object-fit:contain;margin:18px auto}
-#figure-viewer .full-image{background:white;max-width:94vw;padding-inline:18px;overflow:auto}
-@media(max-width:1080px){
-  nav{gap:22px}
-  .study-panels{gap:15px;grid-template-columns:1.4fr 1fr}
-  .study-lead p{font-size:16px}
-  .study-figure{padding:17px 16px 0}
-  .study figcaption{padding:14px 16px}
-  .figure-heading{font-size:15px}
-}
-@media(min-width:741px) and (max-width:920px){
-  nav{gap:13px}
-  nav a{font-size:12.5px}
-  .nav-tools{margin-left:16px;padding-left:15px;gap:12px}
-  .nav-inner .brand{font-size:16px;gap:6px}
-  .nav-inner .brand img{width:27px}
-  #lang svg{display:none}
-}
-@media(max-width:820px){
-  .study-panels,.study-lead,.trace figcaption{grid-template-columns:1fr;gap:15px}
-  .study-lead{margin:22px 0}
-  .study-lead h3{max-width:none}
-  .study-figure img{margin:14px auto}
-  .study-figure img[width="586"]{max-width:430px}
-  .study-source{align-items:flex-start;flex-direction:column;gap:7px}
-  #figure-viewer img{max-width:none;max-height:none;margin:0}
-  #figure-viewer .full-image{max-height:calc(90dvh - 100px);padding:12px}
-  #figure-viewer h2{font-size:15px}
-}
-@media(max-width:740px){
-  nav{background:var(--panel)}
-  .protocol ol{border-left-color:#a4d5c9}
-}
-@media(max-width:480px){
-  .study-lead p{font-size:15px}
-  .figure-heading{font-size:14px;gap:7px}
-  .figure-id{font-size:12px;padding-inline:5px}
-  .study-figure{padding:14px 12px 0}
-}

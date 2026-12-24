@@ -219,28 +219,6 @@
         e.clientY < rect.top || e.clientY > rect.bottom)) panel.close();
   });
 
-  // Keep the links to original images functional even without dialog support.
-  const viewer = $('#figure-viewer');
-  const fullImage = viewer.querySelector('.full-image');
-  const figures = $$('.study-figure img').map(img => [img, img.alt]);
-  for (const [img] of figures) {
-    img.closest('a').addEventListener('click', e => {
-      if (!viewer.showModal || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-      e.preventDefault();
-      $('#figure-title').textContent = img.previousElementSibling.innerText.replace(/\s+/g, ' ');
-      const large = img.cloneNode();
-      large.removeAttribute('width');
-      large.removeAttribute('height');
-      fullImage.replaceChildren(large);
-      viewer.showModal();
-      fullImage.scrollTo(0, 0);
-    });
-  }
-  viewer.querySelector('button').onclick = () => viewer.close();
-  viewer.addEventListener('click', e => {
-    if (e.target === viewer) viewer.close();
-  });
-
   let copiedTimer;
   $('#copy-bib').onclick = async () => {
     const label = $('#copy-bib span');
@@ -269,8 +247,7 @@
     $('#lang').setAttribute('aria-label', t('切换到中文','Switch to English'));
     $('#mobile-menu').setAttribute('aria-label', t('Menu','菜单'));
     panel.querySelector('button').setAttribute('aria-label',t('Close','关闭'));
-    viewer.querySelector('button').setAttribute('aria-label', t('Close','关闭'));
-    for (const [img, en] of figures) img.alt = zh ? img.dataset.altZh : en;
+    document.dispatchEvent(new Event('qmb-language'));
     $('.views').setAttribute('aria-label',t('Leaderboard','排行榜'));
     drawBoard();
   }
