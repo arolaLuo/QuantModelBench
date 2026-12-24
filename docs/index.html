@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QuantModelBench • Can AI Agents Build Financial Models That Generalize?</title>
+  <meta name="description" content="Explore QuantModelBench results for five AI agent systems on 213 factor timing and stock selection cases, across 5,325 trials and 12 out-of-sample months per case.">
+  <meta name="theme-color" content="#f6f9f8">
+  <meta property="og:title" content="QuantModelBench">
+  <meta property="og:description" content="Can AI agents build financial models that generalize? Explore the paper, leaderboards, and benchmark data.">
+  <meta property="og:type" content="website">
+  <meta name="citation_title" content="QuantModelBench: Can AI Agents Build Financial Models That Generalize?">
+  <meta name="citation_author" content="Jincen Luo">
+  <meta name="citation_author" content="Rui Gao">
+  <meta name="citation_author" content="Hao Liang">
+  <meta name="citation_author" content="Wentao Zhang">
+  <meta name="citation_publication_date" content="2026/12/14">
+  <meta name="citation_arxiv_id" content="2612.22068">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.22068">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="surface.js"></script>
+  <script defer src="results.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 2.5h8l5.5 5.6V20A1.5 1.5 0 0 1 18 21.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5ZM14 3v5.5h5M8.5 12.5h7m-7 4h5"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".5"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-10 4 20 4-10h5"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2.5v5m10-5v5m-14 3h18M7.5 14h1m3 0h1m3 0h1m-9 3.5h1m3 0h1"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2V17m0-10v.6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4a1.5 1.5 0 0 0-1.5-1.5H5A2.5 2.5 0 0 0 2.5 5v9.5A1.5 1.5 0 0 0 4 16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M4 21V11m8 10V3m8 18v-6" stroke-width="3.5" stroke-linecap="butt"/></symbol>
+  </svg>
+  <a class="skip-link" href="#leaderboard" data-zh="跳至排行榜">Skip to leaderboard</a>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" width="35" height="31" alt="">QuantModelBench</a>
+      <nav id="nav">
+        <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+        <a href="#leaderboard" data-zh="排行榜">Leaderboard</a>
+        <a href="#methodology" data-zh="评测方法">Methodology</a>
+        <a href="#citation" data-zh="引用">Citation</a>
+        <a href="#case-study" data-zh="案例研究">Case study</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" id="lang" aria-label="切换到中文"><svg><use href="#globe"/></svg><span>中文</span></button>
+        <a class="gh" href="https://github.com/arolaLuo/QuantModelBench/" target="_blank" rel="noopener" aria-label="GitHub"><img class="white" width="21" height="21" src="assets/github.svg" alt=""></a>
+        <button id="mobile-menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="title">
+      <div class="art" aria-hidden="true"><canvas id="surface"></canvas></div>
+      <div class="wrap intro">
+        <div class="release"><a href="https://arxiv.org/abs/2612.22068" target="_blank" rel="noopener">arXiv:2612.22068</a><span data-zh="2026 年 12 月">Dec 2026</span></div>
+        <h1 id="title">QuantModel<span>Bench</span></h1>
+        <p class="question" data-zh="AI 智能体构建的金融模型，能在未来市场中保持预测力吗？">Can AI Agents Build Financial Models That Generalize?</p>
+        <p class="authors"><span>Jincen Luo</span><span>Rui Gao</span><span>Hao Liang</span><span>Wentao Zhang</span></p>
+        <div class="resources">
+          <a class="button primary" href="https://arxiv.org/abs/2612.22068" target="_blank" rel="noopener">
+            <span data-zh="阅读论文">Read paper</span><svg><use href="#external"/></svg>
+          </a>
+          <a class="button" href="https://arxiv.org/pdf/2612.22068" target="_blank" rel="noopener"><svg><use href="#file"/></svg>PDF</a>
+          <a class="button" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public" target="_blank" rel="noopener"><img width="21" height="21" src="assets/huggingface-color.svg" alt="">Hugging Face</a>
+          <a class="button" href="https://github.com/arolaLuo/QuantModelBench/" target="_blank" rel="noopener"><img class="white" width="18" height="18" src="assets/github.svg" alt="">GitHub</a>
+        </div>
+      </div>
+    </section>
+    <div class="stats">
+      <dl class="wrap">
+        <div><dt><svg><use href="#layers"/></svg><span data-zh="测试案例">Test cases</span></dt><dd>213</dd></div>
+        <div><dt><svg><use href="#pulse"/></svg><span data-zh="智能体试验">Agent trials</span></dt><dd>5,325</dd></div>
+        <div><dt><svg><use href="#cpu"/></svg><span data-zh="智能体系统">Agent systems</span></dt><dd>5</dd></div>
+        <div><dt><svg><use href="#calendar"/></svg><span data-zh="样本外月数">Out-of-sample months</span></dt><dd>12</dd></div>
+      </dl>
+    </div>
+    <section class="wrap block board" id="leaderboard" aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title"><svg><use href="#bars"/></svg><span data-zh="排行榜">Leaderboard</span></h2>
+        <div class="views" role="group" aria-label="Leaderboard">
+          <button data-view="factor" aria-pressed="true" data-zh="因子择时">Factor Timing</button>
+          <button data-view="stock" aria-pressed="false" data-zh="多因子选股">Stock Selection</button>
+          <button data-view="process" aria-pressed="false" data-zh="研究过程">Research Process</button>
+        </div>
+        <div class="actions">
+          <button id="guide" aria-haspopup="dialog"><svg><use href="#info"/></svg><span data-zh="评分说明">Scoring</span></button>
+          <button id="csv"><svg><use href="#download"/></svg><span data-zh="导出 CSV">Export CSV</span></button>
+        </div>
+      </div>
+      <div class="context" id="context"></div>
+      <div class="table-frame">
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="board-title">
+          <table id="ranking"><thead></thead><tbody></tbody></table>
+        </div>
+        <noscript>To explore the interactive leaderboard, enable JavaScript or <a href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public#reported-results">read the published results</a>.</noscript>
+      </div>
+      <span id="announce" class="sr-only" role="status"></span>
+      <div class="board-note">
+        <p id="finding"></p>
+        <a class="inline" id="results-source" href="https://arxiv.org/html/2612.22068v1#S5" target="_blank" rel="noopener"><span data-zh="论文结果">Paper results</span><svg><use href="#external"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap block method" id="methodology" aria-labelledby="method-title">
+      <div class="method-intro">
+        <h2 id="method-title" data-zh="评测方法">Methodology</h2>
+        <p data-zh="每个智能体在终端里分析历史数据，提交一段 Python 预测程序。验证器锁定代码，随后逐月提供当时可用的数据，连续测试 12 个月。">Agents explore historical data in a terminal and submit a Python forecasting program. The verifier freezes the code and tests it over the next 12 months, using only information available at each forecast date.</p>
+      </div>
+      <div class="tasks">
+        <article>
+          <div class="task-header"><h3 data-zh="因子择时">Factor Timing</h3><span data-zh="126 个案例">126 cases</span></div>
+          <p data-zh="根据美国因子组合的历史收益，预测其下个月的超额收益并排序。基准用过去 12 个月收益的 t 统计量排序。">Rank U.S. factor portfolios by next month’s excess return using their return histories. The reference ranks portfolios by the t-statistic of returns over the past 12 months.</p>
+          <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/tree/main/data/factor_timing" target="_blank" rel="noopener"><span data-zh="浏览因子择时案例">Explore timing cases</span><svg><use href="#external"/></svg></a>
+        </article>
+        <article>
+          <div class="task-header"><h3 data-zh="多因子选股">Stock Selection</h3><span data-zh="87 个案例">87 cases</span></div>
+          <p data-zh="根据预测时点已知的股票特征，预测美国股票下个月的超额收益并排序。基准是滚动训练的排序多层感知机。">Rank U.S. stocks by next month’s excess return using stock characteristics available at the forecast date. The reference is a rolling rank-based multilayer perceptron.</p>
+          <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/tree/main/data/stock_selection" target="_blank" rel="noopener"><span data-zh="浏览选股案例">Explore selection cases</span><svg><use href="#external"/></svg></a>
+        </article>
+      </div>
+      <div class="protocol">
+        <h3 data-zh="从研究到样本外检验">From research to out-of-sample testing</h3>
+        <ol>
+          <li><h4 data-zh="研究历史数据">Develop</h4><p data-zh="5 个系统各在 213 个案例上独立尝试 5 次。每个案例提供 2、3 或 5 年的历史数据。">Each of five systems makes five attempts per case, working with two, three, or five years of market history.</p></li>
+          <li><h4 data-zh="冻结代码，逐月重估">Freeze and refit</h4><p data-zh="程序每月从头运行一次，可以重新拟合模型。评测期间不再调用智能体，也不提供隐藏结果反馈。">The submitted program starts fresh each month and can refit its model. The agent receives no feedback and makes no further calls.</p></li>
+          <li><h4 data-zh="独立评估表现与过程">Evaluate</h4><p data-zh="验证器计算预测和投资组合表现，扣除 10 个基点的换手成本。评审模型在看不到隐藏收益的情况下独立检查研究过程。">The verifier measures forecasts and portfolio performance after a 10 bp turnover cost. An independent judge reviews the research record without seeing hidden returns.</p></li>
+        </ol>
+      </div>
+      <p class="access"><span data-zh="公开数据包含任务、可公开的轨迹记录与评审分数。完整复现需要获授权的股票数据和留出的验证材料。">The public release includes tasks, shareable trajectories, and judge scores. Full reproduction requires licensed stock data and held-out verification files.</span>
+        <a class="inline" href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public/blob/main/DATA_SOURCES.md" target="_blank" rel="noopener"><span data-zh="数据使用说明">Data access</span><svg><use href="#external"/></svg></a>
+      </p>
+    </section>
+    <section class="wrap block citation" id="citation" aria-labelledby="cite-title">
+      <div>
+        <h2 id="cite-title" data-zh="论文引用">Citation</h2>
+        <p>QuantModelBench: Can AI Agents Build Financial Models That Generalize?</p>
+        <p>Jincen Luo, Rui Gao, Hao Liang, Wentao Zhang</p>
+        <div class="refs">
+          <a class="inline" href="https://arxiv.org/abs/2612.22068" target="_blank" rel="noopener">arXiv<svg><use href="#external"/></svg></a>
+          <a class="inline" href="https://arxiv.org/pdf/2612.22068" target="_blank" rel="noopener">PDF<svg><use href="#external"/></svg></a>
+          <a class="inline" href="https://arxiv.org/html/2612.22068v1" target="_blank" rel="noopener">HTML<svg><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <div class="bib">
+        <div><span>BibTeX</span><button id="copy-bib"><svg><use href="#copy"/></svg><span role="status" data-zh="复制">Copy</span></button></div>
+        <pre tabindex="0"><code id="bibtex">@misc{luo2026quantmodelbench,
+  title = {{QuantModelBench}: Can {AI} Agents Build Financial Models That Generalize?},
+  author = {Luo, Jincen and Gao, Rui and Liang, Hao and Zhang, Wentao},
+  year = {2026},
+  eprint = {2612.22068},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2612.22068}
+}</code></pre>
+      </div>
+    </section>
+    <section class="wrap block study" id="case-study" aria-labelledby="case-title">
+      <div class="study-heading">
+        <h2 id="case-title" data-zh="案例研究">Case study</h2>
+        <a class="inline" href="https://arxiv.org/html/2612.22068v1#S5.SS5" target="_blank" rel="noopener"><span data-zh="论文第 5.5 节">Paper §5.5</span><svg><use href="#external"/></svg></a>
+      </div>
+      <div class="study-lead">
+        <div>
+          <div class="study-kind" data-zh="因子择时 · 2005 年">Factor Timing · 2005</div>
+          <h3 data-zh="模型选择与实际收益">Model selection and realized returns</h3>
+        </div>
+        <p data-zh="给定 38 个因子组合的 5 年历史数据，五个系统逐月预测 2005 年的收益。扣除交易成本后，12 个月收益 t 统计量基准全年上涨 2.13%，五个系统各自的平均全年收益均为负。">Each system used five years of history to rank 38 factor portfolios each month in 2005. The 12-month t-statistic rule gained 2.13% after costs. All five systems finished the year with negative average returns.</p>
+      </div>
+      <div class="study-panels">
+        <figure>
+          <a class="study-figure" href="assets/case-study-return-paths.png" target="_blank" rel="noopener">
+            <span class="figure-heading"><span class="figure-id">4a</span><span data-zh="累计净收益">Cumulative net return</span><svg><use href="#expand"/></svg></span>
+            <img src="assets/case-study-return-paths.png" width="942" height="435"
+              alt="The reference finishes 2005 at +2.13%. GPT ends closest to zero among the agents. DeepSeek recovers from a June low."
+              data-alt-zh="基准在 2005 年末的累计净收益为 +2.13%。智能体中 GPT 最接近盈亏平衡，DeepSeek 从 6 月的低点回升。">
+          </a>
+          <figcaption data-zh="每次完成的试验先扣除 10 个基点的换手成本并按月复利，再对各次试验取平均。图例中的分数表示完成次数占 5 次尝试的比例。">Each line averages the cumulative returns of completed attempts after a 10 bp turnover cost. The legend shows how many of the five attempts finished.</figcaption>
+        </figure>
+        <figure>
+          <a class="study-figure" href="assets/case-study-sharpe.png" target="_blank" rel="noopener">
+            <span class="figure-heading"><span class="figure-id">4b</span><span data-zh="夏普比率与财务分数">Sharpe ratio and financial score</span><svg><use href="#expand"/></svg></span>
+            <img src="assets/case-study-sharpe.png" width="586" height="435"
+              alt="Mean scores for this case are GPT 15.59, Kimi 11.13, DeepSeek 8.66, Claude 7.21 and GLM 2.10. All five mean Sharpe ratios are negative."
+              data-alt-zh="本例平均财务分数为 GPT 15.59、Kimi 11.13、DeepSeek 8.66、Claude 7.21、GLM 2.10。五个系统的平均夏普比率均为负。">
+          </a>
+          <figcaption data-zh="本例中，GPT 的平均财务分数最高（15.59），GLM 最低（2.10）。虚线表示基准的年化夏普比率 0.68。">GPT scored highest in this case (15.59) and GLM lowest (2.10). The dashed line marks the reference’s annualized Sharpe ratio of 0.68.</figcaption>
+        </figure>
+        <figure class="trace">
+          <a class="study-figure" href="assets/case-study-trajectory.png" target="_blank" rel="noopener">
+            <span class="figure-heading"><span class="figure-id">4c</span><span data-zh="GPT 与 GLM 如何选择模型">How GPT and GLM chose their models</span><svg><use href="#expand"/></svg></span>
+            <img src="assets/case-study-trajectory.png" width="1688" height="526"
+              alt="The highest-scoring completed attempts show GPT comparing model families and GLM fixing time-index and output alignment errors."
+              data-alt-zh="各自得分最高的已完成试验显示，GPT 比较了多种模型，GLM 则反复修正时间索引和输出对齐错误。">
+          </a>
+          <figcaption>
+            <span><strong>GPT</strong><span data-zh="比较了岭回归、极端随机树和 CatBoost，并用滚动验证选择权重，最终将岭回归预测与质量信号结合。">compared ridge regression, Extra Trees and CatBoost, then tested weights with rolling validation. Its submission blended ridge forecasts with quality signals.</span></span>
+            <span><strong>GLM</strong><span data-zh="选错月份后得到空验证集，之后又遇到输出索引错位。修复并重跑后，最终等权组合了两组排序信号。">selected the wrong month and got an empty holdout. A second indexing error broke the output check. After repairs, it submitted a 50:50 blend of two ranked signals.</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="study-source">
+        <p data-zh="图 4c 展示 GPT 和 GLM 在本例中各自得分最高的已完成试验。上方因子择时榜单汇总了全部 126 个案例。">Panel 4c follows each system’s highest-scoring completed attempt in this case. The Factor Timing leaderboard covers all 126 cases.</p>
+        <a class="inline" href="https://arxiv.org/html/2612.22068v1#S5.F4" target="_blank" rel="noopener"><span data-zh="查看原图 4">Original Figure 4</span><svg><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" width="27" height="24" alt="">QuantModelBench</a>
+      <a href="https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public" target="_blank" rel="noopener">Hugging Face</a>
+      <a href="https://github.com/arolaLuo/QuantModelBench/" target="_blank" rel="noopener">GitHub</a>
+      <a class="back" href="#overview"><span data-zh="回到顶部">Back to top</span><svg><use href="#up"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="scoring" aria-labelledby="score-title">
+    <div class="modal-head"><h2 id="score-title" data-zh="评分说明">Scoring guide</h2><button aria-label="Close" autofocus><svg><use href="#close"/></svg></button></div>
+    <div id="definitions"></div>
+    <a class="inline" href="https://arxiv.org/html/2612.22068v1#S4" target="_blank" rel="noopener"><span data-zh="阅读评测协议">Evaluation protocol</span><svg><use href="#external"/></svg></a>
+  </dialog>
+  <dialog id="figure-viewer" aria-labelledby="figure-title">
+    <div class="modal-head"><h2 id="figure-title"></h2><button aria-label="Close" autofocus><svg><use href="#close"/></svg></button></div>
+    <div class="full-image" tabindex="0"></div>
+  </dialog>
+</body>
+</html>

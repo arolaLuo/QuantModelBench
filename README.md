@@ -4,7 +4,7 @@
 
 Jincen Luo, Rui Gao, Hao Liang, and Wentao Zhang
 
-[Paper](https://arxiv.org/abs/2612.22068) · [Dataset](https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public) · [Quick start](#quick-start) · [Results](#reported-results) · [Reproduction guide](DATA_SOURCES.md) · [Citation](#citation)
+[Website](https://arolaluo.github.io/QuantModelBench/) · [Leaderboard](https://arolaluo.github.io/QuantModelBench/#leaderboard) · [Case study](https://arolaluo.github.io/QuantModelBench/#case-study) · [Paper](https://arxiv.org/abs/2612.22068) · [Dataset](https://huggingface.co/datasets/ArolaLuo/QuantModelBench-public) · [Quick start](#quick-start) · [Results](#reported-results) · [Reproduction guide](DATA_SOURCES.md) · [Citation](#citation)
 
 QuantModelBench asks an agent to investigate past financial data in a terminal and submit a Python forecasting program. A separate verifier runs the same program over the next 12 months. The benchmark measures how the forecasts perform and how the agent conducted its research.
 
