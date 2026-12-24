@@ -1,0 +1,6 @@
+FROM python:3.12.11-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends bash ca-certificates libgomp1 util-linux procps && rm -rf /var/lib/apt/lists/*
+COPY code/docker/frozen-dependencies/runtime-freeze.txt /tmp/runtime-freeze.txt
+RUN python -m pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r /tmp/runtime-freeze.txt && python -m pip freeze > /opt/runtime-freeze.txt
+ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=1
+WORKDIR /workspace

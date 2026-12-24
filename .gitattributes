@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the frozen sources and judge rubric on checkout.
+* -text

@@ -1,0 +1,21 @@
+{
+  "n_attempts": 5,
+  "n_concurrent_trials": 16,
+  "retry": {
+    "max_retries": 0
+  },
+  "quiet": true,
+  "agents": [
+    {
+      "name": "codex",
+      "model_name": "gpt-6.1-sol-high",
+      "override_timeout_sec": 36000.0,
+      "kwargs": {
+        "version": "0.162.0",
+        "reasoning_effort": "high",
+        "reasoning_summary": "none",
+        "disable_web_search": true
+      }
+    }
+  ]
+}

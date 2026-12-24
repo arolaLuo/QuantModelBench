@@ -1,0 +1,14 @@
+**
+!code/
+!code/docker/
+!code/docker/frozen-dependencies/
+!code/docker/frozen-dependencies/runtime-freeze.txt
+!code/verifier/
+!code/verifier/**
+!data/
+!data/evaluator/
+!data/evaluator/panel.parquet
+!data/evaluator/daily_ret.parquet
+!data/evaluator/nyse_cutoffs.csv
+**/__pycache__/
+**/*.pyc

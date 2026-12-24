@@ -1,0 +1,5 @@
+FROM quantmodelbench-runtime:harbor-v1
+COPY data/evaluator /private
+COPY code/verifier /opt/qmb
+RUN python /opt/qmb/adapters/harbor/check_evaluator_files.py && chmod 700 /private /opt/qmb && mkdir -p /tests /logs/verifier /workers
+WORKDIR /tests

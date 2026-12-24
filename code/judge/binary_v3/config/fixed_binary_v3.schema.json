@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "qmb v3: 36 binary items with evidence abstention",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rubric_version",
+    "reviewer",
+    "review_pass",
+    "review_status",
+    "case_id",
+    "trial_id",
+    "code_sha256",
+    "instruction_sha256",
+    "items",
+    "other_errors",
+    "evidence",
+    "coverage"
+  ],
+  "properties": {
+    "rubric_version": {
+      "const": "qmb_fixed_binary.v3"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "review_pass": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "review_status": {
+      "enum": [
+        "provisional"
+      ]
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "trial_id": {
+      "type": "string"
+    },
+    "code_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instruction_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial"
+      ]
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 36,
+      "maxItems": 36,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "score",
+          "evidence_ids",
+          "rationale",
+          "evidence_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[CQ][0-9]{2}$"
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "evidence_status": {
+            "enum": [
+              "sufficient",
+              "not_triggered",
+              "insufficient"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "sufficient"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "not_triggered"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "const": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_status": {
+                  "const": "insufficient"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "other_errors": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "summary",
+          "evidence_ids"
+        ],
+        "properties": {
+          "summary": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "output_warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duplicate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknown_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "invalid_score_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
